@@ -27,5 +27,5 @@
 - [[Schedulers]]
 - [[Dependers]]
 - [[Builders]]
-- [[Resolvers]]
 - [[Analyzers]]
+- [[Resolvers]]
