@@ -1,10 +1,9 @@
-### [Introduction][wiki]
-
+### [Introduction](Home)
 ---
 
 ### Main Concepts
 
--   [Entity][wiki/entity]
+-   [[Entity]]
 -   [Component][wiki/component]
 -   [System][wiki/system]
 -   [World][wiki/world]
