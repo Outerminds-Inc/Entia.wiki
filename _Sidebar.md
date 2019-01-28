@@ -16,7 +16,7 @@
 - [Component][wiki/component]
 - [System][wiki/system]
 - [World][wiki/world]
-
+---
 ### Other Concepts
 - [Resource][wiki/resource]
 - [Message][wiki/message]
