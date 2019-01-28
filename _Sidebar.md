@@ -1,4 +1,4 @@
-[wiki]:https://github.com/outerminds/Entia/wiki
+[wiki]:https://github.com/outerminds/Entia/wiki/Introduction
 [wiki/entity]:https://github.com/outerminds/Entia/wiki/Entity
 [wiki/component]:https://github.com/outerminds/Entia/wiki/Component
 [wiki/system]:https://github.com/outerminds/Entia/wiki/System
