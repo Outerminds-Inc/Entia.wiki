@@ -12,7 +12,6 @@
 [wiki/queryable]:https://github.com/outerminds/Entia/wiki/Queryable
 [wiki/injectable]:https://github.com/outerminds/Entia/wiki/Injectable
 
----
 ### [Introduction][wiki]
 ---
 ### Main Concepts
@@ -30,4 +29,3 @@
 - [Controller][wiki/controller]
 - [Phase][wiki/phase]
 - [Injectable][wiki/injectable]
----
