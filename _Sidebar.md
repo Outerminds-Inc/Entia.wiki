@@ -1,21 +1,23 @@
-[wiki/entity]:./
-[wiki/component]:./
-[wiki/system]:./
-[wiki/world]:./
-[wiki/resource]:./
-[wiki/group]:./
-[wiki/message]:./
-[wiki/node]:./
-[wiki/controller]:./
-[wiki/phase]:./
-[wiki/queryable]:./
-[wiki/injectable]:./
+[wiki/entity]:https://github.com/outerminds/Entia/wiki/Entity
+[wiki/component]:https://github.com/outerminds/Entia/wiki/Component
+[wiki/system]:https://github.com/outerminds/Entia/wiki/System
+[wiki/world]:https://github.com/outerminds/Entia/wiki/World
+[wiki/resource]:https://github.com/outerminds/Entia/wiki/Resource
+[wiki/group]:https://github.com/outerminds/Entia/wiki/Group
+[wiki/message]:https://github.com/outerminds/Entia/wiki/Message
+[wiki/node]:https://github.com/outerminds/Entia/wiki/Node
+[wiki/controller]:https://github.com/outerminds/Entia/wiki/Controller
+[wiki/phase]:https://github.com/outerminds/Entia/wiki/Phase
+[wiki/queryable]:https://github.com/outerminds/Entia/wiki/Queryable
+[wiki/injectable]:https://github.com/outerminds/Entia/wiki/Injectable
 
 ### Main Concepts
 - [Entity][wiki/entity]
 - [Component][wiki/component]
 - [System][wiki/system]
 - [World][wiki/world]
+- [Group][wiki/group]
+- [Queryable][wiki/queryable]
 ---
 ### Other Concepts
 - [Resource][wiki/resource]
@@ -23,5 +25,4 @@
 - [Node][wiki/node]
 - [Controller][wiki/controller]
 - [Phase][wiki/phase]
-- [Queryable][wiki/queryable]
 - [Injectable][wiki/injectable]
