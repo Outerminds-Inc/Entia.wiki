@@ -15,6 +15,8 @@
 - [[Controller]]
 - [[Phase]]
 - [[Injectable]]
+### Samples
+- [Simple](Sample_Simple)
 ### [Modules](Module)
 - [[Entities]]
 - [[Components]]
