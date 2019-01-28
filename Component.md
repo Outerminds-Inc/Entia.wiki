@@ -1,1 +1,3 @@
 # Component
+
+[Compon][wiki/component]
