@@ -5,6 +5,7 @@
 - [[Component]]
 - [[System]]
 - [[World]]
+- [[Module]]
 - [[Group]]
 - [[Queryable]]
 ---
