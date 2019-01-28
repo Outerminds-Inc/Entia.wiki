@@ -1,18 +1,21 @@
 [unity]:https://github.com/outerminds/Entia.Unity
 [logo]:https://github.com/outerminds/Entia/blob/master/Resources/Logo.png
 [releases]:https://github.com/outerminds/Entia/releases
-[wiki]:./
 [documentation]:./
-[wiki/entity]:./
-[wiki/component]:./
-[wiki/system]:./
-[wiki/world]:./
-[wiki/resource]:./
-[wiki/group]:./
-[wiki/message]:./
-[wiki/node]:./
-[wiki/controller]:./
-[wiki/phase]:./
+[wiki]:https://github.com/outerminds/Entia/wiki/Home
+[wiki/entity]:https://github.com/outerminds/Entia/wiki/Entity
+[wiki/component]:https://github.com/outerminds/Entia/wiki/Component
+[wiki/system]:https://github.com/outerminds/Entia/wiki/System
+[wiki/world]:https://github.com/outerminds/Entia/wiki/World
+[wiki/resource]:https://github.com/outerminds/Entia/wiki/Resource
+[wiki/group]:https://github.com/outerminds/Entia/wiki/Group
+[wiki/message]:https://github.com/outerminds/Entia/wiki/Message
+[wiki/node]:https://github.com/outerminds/Entia/wiki/Node
+[wiki/controller]:https://github.com/outerminds/Entia/wiki/Controller
+[wiki/phase]:https://github.com/outerminds/Entia/wiki/Phase
+[wiki/queryable]:https://github.com/outerminds/Entia/wiki/Queryable
+[wiki/injectable]:https://github.com/outerminds/Entia/wiki/Injectable
+
 # ![Entia][logo]
 
 **Entia** is a free, open-source, data-oriented, highly performant, parallelized and extensible **ECS** framework writtten in C# especially for game development. It takes advantage of the latest C#7+ features to represent state exclusively with contiguous _structs_. No indirection, no boxing, no garbage collection and no cache misses.
