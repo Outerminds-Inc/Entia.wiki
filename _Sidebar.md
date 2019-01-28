@@ -15,7 +15,7 @@
 - [[Controller]]
 - [[Phase]]
 - [[Injectable]]
-### [[Module]]s
+### [Modules](Module)
 - [[Entities]]
 - [[Components]]
 - [[Resources]]
