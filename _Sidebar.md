@@ -1,3 +1,4 @@
+[wiki]:https://github.com/outerminds/Entia/wiki
 [wiki/entity]:https://github.com/outerminds/Entia/wiki/Entity
 [wiki/component]:https://github.com/outerminds/Entia/wiki/Component
 [wiki/system]:https://github.com/outerminds/Entia/wiki/System
@@ -11,6 +12,8 @@
 [wiki/queryable]:https://github.com/outerminds/Entia/wiki/Queryable
 [wiki/injectable]:https://github.com/outerminds/Entia/wiki/Injectable
 
+### [Introduction][wiki]
+---
 ### Main Concepts
 - [Entity][wiki/entity]
 - [Component][wiki/component]
