@@ -1,22 +1,17 @@
 ### [Introduction](Home)
 ---
-
 ### Main Concepts
-
--   [[Entity]]
--   [Component][wiki/component]
--   [System][wiki/system]
--   [World][wiki/world]
--   [Group][wiki/group]
--   [Queryable][wiki/queryable]
-
+- [[Entity]]
+- [[Component]]
+- [[System]]
+- [[World]]
+- [[Group]]
+- [[Queryable]]
 ---
-
 ### Other Concepts
-
--   [Resource][wiki/resource]
--   [Message][wiki/message]
--   [Node][wiki/node]
--   [Controller][wiki/controller]
--   [Phase][wiki/phase]
--   [Injectable][wiki/injectable]
+- [[Resource]]
+- [[Message]]
+- [[Node]]
+- [[Controller]]
+- [[Phase]]
+- [[Injectable]]
