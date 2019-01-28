@@ -1,20 +1,18 @@
 ### [Introduction](Home)
 ---
-### Main Concepts
-- [[Entity]]
-- [[Component]]
-- [[System]]
-- [[World]]
-- [[Group]]
-- [[Queryable]]
----
-### Other Concepts
+### Concepts
+- **[[Entity]]**
+- **[[Component]]**
+- **[[System]]**
+- **[[World]]**
+- **[[Group]]**
+- **[[Queryable]]**
+- **[[Injectable]]**
 - [[Resource]]
 - [[Message]]
 - [[Node]]
 - [[Controller]]
 - [[Phase]]
-- [[Injectable]]
 ### Samples
 - [Simple](Sample_Simple)
 ### [Modules](Module)
