@@ -10,36 +10,42 @@ using Entia.Injectables;
 using Entia.Queryables;
 using Entia.Systems;
 
-public struct SomeComponent : IComponent
+namespace Components
 {
-    // An Entity field can be used to link data together.
-    public Entity Entity;
-}
-
-public struct SomeSystem : IRun
-{
-    // Entity can be included in a query but does not add a filter.
-    public struct SomeQuery : IQueryable
+    public struct Target : IComponent
     {
+        // An Entity field can be used to link data together.
         public Entity Entity;
     }
+}
 
-    // An injectable that gives access to all entity operations.
-    public AllEntities Entities;
-
-    // These groups will contain all live entities.
-    public Group<Entity> Group1; // Entity can be included directly in a group.
-    public Group<SomeQuery> Group2;
-
-    public void Run()
+namespace Systems
+{
+    public struct CreatorDestructor : IRun
     {
-        Entity someEntity = Entities.Create();
-        Entities.Destroy(someEntity);
+        // Entity can be included in a query but does not add a filter.
+        public struct Query : IQueryable
+        {
+            public Entity Entity;
+        }
 
-        // Iterates over all live entities.
-        foreach (var entity in Entities) { /*...*/ }
-        foreach (ref readonly var item in Group1) { /*...*/ }
-        foreach (ref readonly var item in Group2) { /*...*/ }
+        // An injectable that gives access to all entity operations.
+        public AllEntities Entities;
+
+        // These groups will contain all live entities.
+        public Group<Entity> Group1; // Entity can be included directly in a group.
+        public Group<Query> Group2;
+
+        public void Run()
+        {
+            Entity someEntity = Entities.Create();
+            Entities.Destroy(someEntity);
+
+            // Iterates over all live entities.
+            foreach (var entity in Entities) { /*...*/ }
+            foreach (ref readonly var item in Group1) { /*...*/ }
+            foreach (ref readonly var item in Group2) { /*...*/ }
+        }
     }
 }
 ```
