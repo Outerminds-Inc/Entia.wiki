@@ -42,15 +42,18 @@ namespace Components
 
 namespace Utilities
 {
-    // Logic related to 'Components.Position' is implemented via an external utility class.
+    // Logic related to 'Components.Position' is implemented via an external 
+    // utility class.
     // This keeps the component definition as minimal as possible.
     public static class Position
     {
-        public static Components.Position Create(float x = 10f, float y = 10f, float z = 10f) =>
+        public static Components.Position Create(float x, float y, float z = 0f) =>
             new Components.Position { X = x, Y = y, Z = z };
 
-        // The 'ref' keyword is essential here since the 'Position' struct is being mutated.
-        // Without it, a copy of the component would be modified, which would result in no effect.
+        // The 'ref' keyword is essential here since the 'Position' struct is 
+        // being mutated.
+        // Without it, a copy of the component would be modified, which would 
+        // result in no effect.
         public static void Add(ref this Components.Position position, in Components.Velocity velocity)
         {
             position.X += velocity.X;
@@ -67,20 +70,25 @@ namespace Systems
         public struct Query : IQueryable
         {
             public Entity Entity;
-            // This queryable indicates the intention to write to 'Components.Position'.
+            // This queryable indicates the intention to write to 
+            // 'Components.Position'.
             public Write<Components.Position> Position;
-            // This queryable indicates the intention to read from 'Components.Velocity'.
+            // This queryable indicates the intention to read from 
+            // 'Components.Velocity'.
             public Read<Components.Velocity> Velocity;
         }
 
-        // This injectable gives access to all operations related to 'Components.Position'.
+        // This injectable gives access to all operations related to 
+        // 'Components.Position'.
         public Components<Components.Position> Positions;
-        // This injectable gives access only to read operations related to 'Components.Velocity'.
+        // This injectable gives access only to read operations related to 
+        // 'Components.Velocity'.
         public Components<Components.Velocity>.Read Velocities;
         // This injectable gives access to all component operations.
         public AllComponents Components;
 
-        // This group will contain entities that have both a 'Components.Position' and a 'Components.Velocity'.
+        // This group will contain entities that have both a 
+        // 'Components.Position' and a 'Components.Velocity'.
         public Group<Query> Group;
 
         public void Run()
@@ -97,9 +105,11 @@ namespace Systems
 
                 // Removes the position component from the entity.
                 Positions.Remove(entity);
-                // Sets or add a new position component to the entity using the utility function in 'Utilities.Position'.
-                Positions.Set(entity, Position.Create());
-                // 'Velocities' has only access to read operations such as 'Has' and 'Get'.
+                // Sets or add a new position component to the entity using 
+                // the utility function in 'Utilities.Position'.
+                Positions.Set(entity, Position.Create(100f, 100f));
+                // 'Velocities' has only access to read operations such as 
+                // 'Has' and 'Get'.
                 var has = Velocities.Has(entity);
             }
         }
