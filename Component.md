@@ -12,10 +12,21 @@ A component is a simple block of data that groups a set of properties that belon
 ### Usage
 ```csharp
 using Entia;
+using Entia.Injectables;
+using Entia.Queryables;
+using Entia.Systems;
+using Utilities;
 
 namespace Components
 {
     public struct Position : IComponent
+    {
+        public float X;
+        public float Y;
+        public float Z;
+    }
+
+    public struct Velocity : IComponent
     {
         public float X;
         public float Y;
@@ -40,11 +51,55 @@ namespace Utilities
 
         // The 'ref' keyword is essential here since the 'Position' struct is being mutated.
         // Without it, a copy of the component would be modified, which would result in no effect.
-        public static void Add(ref this Components.Position position, in Components.Position value)
+        public static void Add(ref this Components.Position position, in Components.Velocity velocity)
         {
-            position.X += value.X;
-            position.Y += value.Y;
-            position.Z += value.Z;
+            position.X += velocity.X;
+            position.Y += velocity.Y;
+            position.Z += velocity.Z;
+        }
+    }
+}
+
+namespace Systems
+{
+    public struct Motion : IRun
+    {
+        public struct Query : IQueryable
+        {
+            public Entity Entity;
+            // This queryable indicates the intention to write to 'Components.Position'.
+            public Write<Components.Position> Position;
+            // This queryable indicates the intention to read from 'Components.Velocity'.
+            public Read<Components.Velocity> Velocity;
+        }
+
+        // This injectable gives access to all operations related to 'Components.Position'.
+        public Components<Components.Position> Positions;
+        // This injectable gives access only to read operations related to 'Components.Velocity'.
+        public Components<Components.Velocity>.Read Velocities;
+        // This injectable gives access to all component operations.
+        public AllComponents Components;
+
+        // This group will contain entities that have both a 'Components.Position' and a 'Components.Velocity'.
+        public Group<Query> Group;
+
+        public void Run()
+        {
+            foreach (ref readonly var item in Group)
+            {
+                var entity = item.Entity;
+                ref var position = ref item.Position.Value;
+                ref readonly var velocity = ref item.Velocity.Value;
+                // This uses the extension defined in 'Utilities.Position'.
+                position.Add(velocity);
+
+                // Removes the position component from the entity.
+                Positions.Remove(entity);
+                // Sets or add a new position component to the entity using the utility function in 'Utilities.Position'.
+                Positions.Set(entity, Position.Create());
+                // 'Velocities' has only access to read operations such as 'Has' and 'Get'.
+                var has = Velocities.Has(entity);
+            }
         }
     }
 }
