@@ -6,7 +6,7 @@ A component is a block of data that groups a set of properties that belong toget
 - implement the `IComponent` empty interface
 
 **A component should:**
-- contain only public instance non-readonly fields (no methods, constructors, properties, events, etc.)
+- contain only `public` instance non-readonly fields (no methods, constructors, properties, events, etc.)
 - have no fields of an Entia type (such as a [[component]], a [[system]], a [[message]], a [[queryable]], an [[injectable]], etc.) except for [[Entity]] .
 
 ### Usage
