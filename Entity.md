@@ -5,14 +5,47 @@ Having an index associated with the entity allows for nearly instant [[component
 
 ### Usage
 ```csharp
+using Entia;
+using Entia.Injectables;
+using Entia.Queryables;
+using Entia.Systems;
+
+public struct SomeComponent : IComponent
+{
+    // An Entity field can be used to link data together.
+    public Entity Entity;
+}
+
 public struct SomeSystem : IRun
 {
+    // Entity can be included in a query but does not add a filter.
+    public struct SomeQuery : IQueryable
+    {
+        public Entity Entity;
+    }
+
+    // An injectable that gives access to all entity operations.
     public AllEntities Entities;
+
+    // These groups will contain all live entities.
+    public Group<Entity> Group1; // Entity can be included directly in a group.
+    public Group<SomeQuery> Group2;
 
     public void Run()
     {
-        var entity = Entities.Create();
-        Entities.Destroy(entity);
+        Entity someEntity = Entities.Create();
+        Entities.Destroy(someEntity);
+
+        // Iterates over all live entities.
+        foreach (var entity in Entities) { /*...*/ }
+        foreach (ref readonly var item in Group1) { /*...*/ }
+        foreach (ref readonly var item in Group2) { /*...*/ }
     }
 }
 ```
+
+### See
+- [[Component]]
+- [[System]]
+- [[Queryable]]
+- [[Injectable]]
