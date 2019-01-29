@@ -87,9 +87,11 @@ namespace Systems
         {
             foreach (ref readonly var item in Group)
             {
+                // Unpack the group item.
                 var entity = item.Entity;
                 ref var position = ref item.Position.Value;
                 ref readonly var velocity = ref item.Velocity.Value;
+
                 // This uses the extension defined in 'Utilities.Position'.
                 position.Add(velocity);
 
