@@ -44,7 +44,7 @@ public struct SomeSystem : IRun
 }
 ```
 
-### See
+### Related
 - [[Component]]
 - [[System]]
 - [[Queryable]]
