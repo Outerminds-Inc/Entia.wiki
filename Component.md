@@ -1,5 +1,5 @@
 ### Description
-A component is a simple block of data that groups a set of properties that belong together such that they can be associated with an [[entity]]. They are meant to be simple, predictable, serializable and inert and as such, they should never hold any logic (meaning no methods, properties, contructors, events, etc.). If you need helper logic to create the component or to process it, use utility or extension functions that are defined externally to the component.
+A component is a block of data that groups a set of properties that belong together such that they can be associated with an [[entity]]. They are meant to be simple, predictable, serializable and inert and as such, they should never hold any logic (meaning no methods, properties, contructors, events, etc.). If you need helper logic to create the component or to process it, use utility or extension functions that are defined externally to the component.
 
 **A component must:**
 - be a `struct`
