@@ -14,7 +14,7 @@
 - **[[System]]**
 - **[[World]]**
 
-### [Modules](Module)
+### Modules
 - [[Analyzers]]
 - [[Builders]]
 - [[Components]]
