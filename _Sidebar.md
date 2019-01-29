@@ -1,18 +1,18 @@
 ### [Introduction](Home)
 ---
 ### Concepts
-- **[[Entity]]**
 - **[[Component]]**
-- **[[System]]**
-- **[[World]]**
-- **[[Group]]**
-- **[[Queryable]]**
-- **[[Injectable]]**
 - [[Controller]]
+- **[[Entity]]**
+- **[[Group]]**
+- **[[Injectable]]**
 - [[Message]]
 - [[Node]]
 - [[Phase]]
+- **[[Queryable]]**
 - [[Resource]]
+- **[[System]]**
+- **[[World]]**
 
 ### [Modules](Module)
 - [[Analyzers]]
