@@ -41,7 +41,8 @@ namespace Messages
 
 namespace Systems
 {
-    // The 'IRun' interface is one of the system interfaces. It executes during the 'Phases.Run' phase.
+    // The 'IRun' interface is one of the system interfaces. It executes 
+    // during the 'Phases.Run' phase.
     public struct Death : IRun
     {
         // Queries all entities that have a 'Health' component.
@@ -66,7 +67,8 @@ namespace Systems
 
                 if (health.Current <= 0)
                 {
-                    // Emits a on death message such that other systems can be notified.
+                    // Emits a on death message such that other 
+                    // systems can be notified.
                     OnDeath.Emit(new Messages.OnDeath { Entity = entity });
                     Entities.Destroy(entity);
                 }
@@ -77,8 +79,11 @@ namespace Systems
     // These interfaces are all system interfaces.
     // The 'IInitialize' interface executes during the 'Phases.Initialize' phase.
     // The 'IRun' interface executes during the 'Phases.Run' phase.
-    // THe 'IReact<T>' interfaces execute immediatly when a message of type 'T' is emitted.
-    public struct Killer : IInitialize, IRun, IReact<Messages.OnBirth>, IReact<Messages.OnDeath>
+    // The 'IReact<T>' interfaces execute immediatly when a message of type 
+    // 'T' is emitted.
+    public struct Killer :
+        IInitialize, IRun,
+        IReact<Messages.OnBirth>, IReact<Messages.OnDeath>
     {
         // An injectable that gives write access to 'Health' components.
         public Components<Components.Health>.Write Healths;
@@ -103,16 +108,20 @@ namespace Systems
             {
                 for (int i = 0; i < message.Count && enumerator.MoveNext(); i++)
                 {
-                    ref var health = ref Healths.GetOrDummy(enumerator.Current, out var success);
+                    ref var health = ref Healths.GetOrDummy(
+                        enumerator.Current,
+                        out var success);
                     if (success) health.Current = 0;
                 }
             }
         }
 
         // Called immediately after an 'OnBirth' message is emitted.
-        public void React(in Messages.OnBirth message) => _live.Add(message.Entity);
+        public void React(in Messages.OnBirth message) =>
+            _live.Add(message.Entity);
         // Called immediately after an 'OnDeath' message is emitted.
-        public void React(in Messages.OnDeath message) => _live.Remove(message.Entity);
+        public void React(in Messages.OnDeath message) =>
+            _live.Remove(message.Entity);
     }
 }
 ```
