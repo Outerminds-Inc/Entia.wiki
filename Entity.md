@@ -47,5 +47,6 @@ public struct SomeSystem : IRun
 ### Related
 - [[Component]]
 - [[System]]
+- [[Group]]
 - [[Queryable]]
 - [[Injectable]]
