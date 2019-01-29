@@ -13,8 +13,6 @@
 - [[Node]]
 - [[Controller]]
 - [[Phase]]
-### Samples
-- [Simple](Sample_Simple)
 ### [Modules](Module)
 - [[Entities]]
 - [[Components]]
