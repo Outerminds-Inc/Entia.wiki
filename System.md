@@ -109,9 +109,9 @@ namespace Systems
             }
         }
 
-        // Called immediately when an 'OnBirth' message is emitted.
+        // Called immediately after an 'OnBirth' message is emitted.
         public void React(in Messages.OnBirth message) => _live.Add(message.Entity);
-        // Called immediately when an 'OnDeath' message is emitted.
+        // Called immediately after an 'OnDeath' message is emitted.
         public void React(in Messages.OnDeath message) => _live.Remove(message.Entity);
     }
 }
