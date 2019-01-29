@@ -104,3 +104,10 @@ namespace Systems
     }
 }
 ```
+
+### Related
+- [[Entity]]
+- [[System]]
+- [[Group]]
+- [[Queryable]]
+- [[Injectable]]
