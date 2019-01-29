@@ -16,6 +16,8 @@ A system may also be reactive if it implements at least one of the system interf
 - have no fields that store another _Entia_ type (such as a [[component]], a [[system]], a [[message]], a [[queryable]], etc.) except for an [[entity]] or [[injectable]].
 
 ### Usage
+```csharp
+```
 
 ### Related
 - [[Entity]]
