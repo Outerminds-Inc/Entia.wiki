@@ -121,5 +121,7 @@ namespace Systems
 - [[Entity]]
 - [[Component]]
 - [[Message]]
+- [[Group]]
 - [[Injectable]]
+- [[Queryable]]
 - [[Phase]]
