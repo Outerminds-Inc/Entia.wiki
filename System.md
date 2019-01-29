@@ -12,8 +12,8 @@ A system may also be reactive if it implements at least one of the system interf
 - store state as `private` instance fields
 
 **A system should:**
-- never refer to another system (to share logic between systems, use utility functions)
-- have no fields that store another _Entia_ type (such as a [[component]], a [[system]], a [[message]], a [[queryable]], etc.) except for an [[entity]] or [[injectable]].
+- **not** refer to another system (to share logic between systems, use utility functions)
+- **not** have fields that store another _Entia_ type (such as a [[component]], a [[system]], a [[message]], a [[queryable]], etc.) except for an [[entity]] or [[injectable]].
 
 ### Usage
 ```csharp
