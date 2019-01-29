@@ -54,7 +54,9 @@ namespace Utilities
         // being mutated.
         // Without it, a copy of the component would be modified, which would 
         // result in no effect.
-        public static void Add(ref this Components.Position position, in Components.Velocity velocity)
+        public static void Add(
+            ref this Components.Position position,
+            in Components.Velocity velocity)
         {
             position.X += velocity.X;
             position.Y += velocity.Y;
