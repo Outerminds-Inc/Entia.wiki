@@ -1,5 +1,16 @@
 ### Description
-A world is a collection of [modules](Module) and as such, it is the main point of extensibility in the framework.
+A world is a collection of modules and as such, it is the main point of extensibility in the framework. Any implementation of the empty interface `IModule` can be added to a world and will be accessible anywhere that world is accessible. Most modules are also extensible in themselves. This is what makes _Entia_ a truly adaptable framework for any game development setup. Below is a list of already implemented modules.
 
-
-the collection of all existing Entities and Components. It is the giant block of data that manages all the other blocks of data. The World is also the basis for extensibility because it holds the framework's modules and allows anyone to add one. This makes the framework extremely adaptable to any game development setup.
+### Modules
+- Analyzers
+- Builders
+- Components
+- Controllers
+- Dependers
+- Entities
+- Groups
+- Injectors
+- Messages
+- Queriers
+- Resources
+- Schedulers
