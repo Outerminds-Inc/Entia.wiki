@@ -17,6 +17,104 @@ A system may also be reactive if it implements at least one of the system interf
 
 ### Usage
 ```csharp
+using System.Collections.Generic;
+using Entia;
+using Entia.Injectables;
+using Entia.Queryables;
+using Entia.Systems;
+
+namespace Components
+{
+    public struct Health : IComponent
+    {
+        public float Current;
+        public float Maximum;
+    }
+}
+
+namespace Messages
+{
+    public struct OnBirth : IMessage { public Entity Entity; }
+    public struct OnDeath : IMessage { public Entity Entity; }
+    public struct DoKill : IMessage { public int Count; }
+}
+
+namespace Systems
+{
+    // The 'IRun' interface is one of the system interfaces. It executes during the 'Phases.Run' phase.
+    public struct Death : IRun
+    {
+        // Queries all entities that have a 'Health' component.
+        public struct Query : IQueryable
+        {
+            public Entity Entity;
+            public Write<Components.Health> Health;
+        }
+
+        // Require a couple injectables.
+        public AllEntities Entities;
+        public Emitter<Messages.OnDeath> OnDeath;
+        public Group<Query> Group;
+
+        public void Run()
+        {
+            foreach (ref readonly var item in Group)
+            {
+                // Unpack the group item.
+                var entity = item.Entity;
+                ref var health = ref item.Health.Value;
+
+                if (health.Current <= 0)
+                {
+                    // Emits a on death message such that other systems can be notified.
+                    OnDeath.Emit(new Messages.OnDeath { Entity = entity });
+                    Entities.Destroy(entity);
+                }
+            }
+        }
+    }
+
+    // These interfaces are all system interfaces.
+    // The 'IInitialize' interface executes during the 'Phases.Initialize' phase.
+    // The 'IRun' interface executes during the 'Phases.Run' phase.
+    // THe 'IReact<T>' interfaces execute immediatly when a message of type 'T' is emitted.
+    public struct Killer : IInitialize, IRun, IReact<Messages.OnBirth>, IReact<Messages.OnDeath>
+    {
+        // An injectable that gives write access to 'Health' components.
+        public Components<Components.Health>.Write Healths;
+        // An injectable that queues all 'DoKill' messages.
+        public Receiver<Messages.DoKill> DoKill;
+
+        // A system state must be private.
+        // This set will keep track of the entities have been born.
+        HashSet<Entity> _live;
+
+        public void Initialize()
+        {
+            // The set must be initialized or else it will be 'null'.
+            _live = new HashSet<Entity>();
+        }
+
+        public void Run()
+        {
+            var enumerator = _live.GetEnumerator();
+            // Dequeues all 'DoKill' messages.
+            while (DoKill.TryPop(out var message))
+            {
+                for (int i = 0; i < message.Count && enumerator.MoveNext(); i++)
+                {
+                    ref var health = ref Healths.GetOrDummy(enumerator.Current, out var success);
+                    if (success) health.Current = 0;
+                }
+            }
+        }
+
+        // Called immediately when an 'OnBirth' message is emitted.
+        public void React(in Messages.OnBirth message) => _live.Add(message.Entity);
+        // Called immediately when an 'OnDeath' message is emitted.
+        public void React(in Messages.OnDeath message) => _live.Remove(message.Entity);
+    }
+}
 ```
 
 ### Related
