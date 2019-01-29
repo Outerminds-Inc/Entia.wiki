@@ -7,7 +7,7 @@ A component is a block of data that groups a set of properties that belong toget
 
 **A component should:**
 - contain only `public` instance non-readonly fields (no methods, constructors, properties, events, etc.)
-- have no fields that stores an _Entia_ type (such as a [[component]], a [[system]], a [[message]], a [[queryable]], an [[injectable]], etc.) except for [[Entity]].
+- have no fields that stores an _Entia_ type (such as a [[component]], a [[system]], a [[message]], a [[queryable]], an [[injectable]], etc.) except for an [[entity]].
 
 ### Usage
 ```csharp
