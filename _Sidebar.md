@@ -26,4 +26,3 @@
 - [[Dependers]]
 - [[Builders]]
 - [[Analyzers]]
-- [[Resolvers]]
