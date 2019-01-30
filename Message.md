@@ -16,10 +16,7 @@ A message is conceptually similar to a [[component]] in that it is an inert chun
 
 ### Usage
 ```csharp
-using System;
 using System.Collections.Generic;
-using System.Diagnostics;
-using Components;
 using Entia;
 using Entia.Injectables;
 using Entia.Messages;
@@ -61,7 +58,7 @@ namespace Systems
         // 'OnAdd<T>' is one of Entia's messages that are emitted everytime
         // a component of type 'T' is added to an entity. 
         // See the 'Entia.Messages' namespace for more Entia messages.
-        public void React(in OnAdd<Input> message)
+        public void React(in OnAdd<Components.Input> message)
         {
             ref var input = ref Inputs.Get(message.Entity);
             // The queue has to be initialized, otherwise it is 'null'.
@@ -69,6 +66,8 @@ namespace Systems
         }
     }
 
+    // Alternatively to the 'IReact<T> system interface, 'Reaction<T>' can
+    // be used to manually register and unregister callbacks.
     public struct InputReactionInitializer : IPreInitialize, IPostDispose
     {
         // An injectable that allows to register and unregister callbacks that 
@@ -88,7 +87,7 @@ namespace Systems
         // 'OnAdd<T>' is one of Entia's messages that are emitted everytime
         // a component of type 'T' is added to an entity. 
         // See the 'Entia.Messages' namespace for more Entia messages.
-        public void React(in OnAdd<Input> message)
+        public void React(in OnAdd<Components.Input> message)
         {
             ref var input = ref Inputs.Get(message.Entity);
             // The queue has to be initialized, otherwise it is 'null'.
