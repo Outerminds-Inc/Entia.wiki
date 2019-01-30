@@ -85,3 +85,9 @@ namespace Systems
     }
 }
 ```
+
+### Related
+- [[Entity]]
+- [[Component]]
+- [[Message]]
+- [[Resource]]
