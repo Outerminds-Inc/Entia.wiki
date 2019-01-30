@@ -15,5 +15,8 @@ A message is conceptually similar to a [[component]] in that it is an inert chun
 - **not** have fields that stores an _Entia_ type (such as a [[component]], a [[system]], a [[message]], a [[queryable]], an [[injectable]], etc.) except for an [[entity]].
 
 ### Usage
+```csharp
+```
 
 ### Related
+- [[System]]
