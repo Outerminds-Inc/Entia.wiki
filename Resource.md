@@ -11,6 +11,38 @@ A resource is conceptually the same as a [[component]] (an inert chunk of data) 
 
 ### Usage
 ```csharp
+using System;
+using Entia;
+using Entia.Injectables;
+using Entia.Systems;
+
+namespace Resources
+{
+    // This resource holds the delta time.
+    public struct Time : IResource { public TimeSpan Delta; }
+}
+
+namespace Systems
+{
+    public struct UpdateDeltaTime : IRun
+    {
+        // An injectable that gives access to the resource.
+        public Resource<Resources.Time> Time;
+
+        DateTime? _previous;
+
+        public void Run()
+        {
+            ref var time = ref Time.Value;
+            var now = DateTime.UtcNow;
+            var previous = _previous ?? now;
+            time.Delta = now - previous;
+            _previous = now;
+        }
+    }
+}
 ```
 
 ### Related
+- [[System]]
+- [[Injectable]]
