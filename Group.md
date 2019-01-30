@@ -52,7 +52,7 @@ namespace Systems
         // This group will contain the entities that satify the 'Query'.
         public Group<Query> Group;
 
-        // The query attributes can be specified on the 'Group<T>' field.
+        // The query attributes can also be specified on the 'Group<T>' field.
         [All(typeof(Components.IsActive)), None(typeof(Components.IsDisabled))]
         // The query can be inlined using queryable combinators.
         public Group<All<
