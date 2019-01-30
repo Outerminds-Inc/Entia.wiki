@@ -129,6 +129,7 @@ namespace Systems
 ### Related
 - [[Entity]]
 - [[Component]]
+- [[System]]
 - [[Message]]
 - [[Group]]
 - [[Injectable]]
