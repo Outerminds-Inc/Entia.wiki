@@ -79,7 +79,7 @@ namespace Systems
     // These interfaces are all system interfaces.
     // The 'IInitialize' interface executes during the 'Phases.Initialize' phase.
     // The 'IRun' interface executes during the 'Phases.Run' phase.
-    // The 'IReact<T>' interfaces execute immediatly when a message of type 
+    // The 'IReact<T>' interface execute immediatly when a message of type 
     // 'T' is emitted.
     public struct Killer :
         IInitialize, IRun,
