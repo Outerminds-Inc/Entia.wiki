@@ -2,14 +2,14 @@
 ---
 ### Concepts
 - **[[Component]]**
-- [[Controller]]
 - **[[Entity]]**
 - **[[Group]]**
 - **[[Injectable]]**
+- **[[Queryable]]**
+- **[[System]]**
+- **[[World]]**
+- [[Controller]]
 - [[Message]]
 - [[Node]]
 - [[Phase]]
-- **[[Queryable]]**
 - [[Resource]]
-- **[[System]]**
-- **[[World]]**
