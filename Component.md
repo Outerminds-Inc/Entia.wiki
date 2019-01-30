@@ -38,6 +38,9 @@ namespace Components
         // An Entity field can be used to link data together.
         public Entity Entity;
     }
+
+    // Empty components can be used to tag an entity.
+    public struct IsFrozen : IComponent { }
 }
 
 namespace Utilities
@@ -69,6 +72,9 @@ namespace Systems
 {
     public struct Motion : IRun
     {
+        // This attribute will filter out all entities that have 
+        // the 'IsFrozen' component.
+        [None(typeof(Components.IsFrozen))]
         public struct Query : IQueryable
         {
             public Entity Entity;
