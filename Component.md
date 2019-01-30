@@ -19,19 +19,8 @@ using Utilities;
 
 namespace Components
 {
-    public struct Position : IComponent
-    {
-        public float X;
-        public float Y;
-        public float Z;
-    }
-
-    public struct Velocity : IComponent
-    {
-        public float X;
-        public float Y;
-        public float Z;
-    }
+    public struct Position : IComponent { public float X, Y, Z; }
+    public struct Velocity : IComponent { public float X, Y, Z; }
 
     public struct Target : IComponent
     {
