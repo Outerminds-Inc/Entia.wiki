@@ -16,6 +16,156 @@ A message is conceptually similar to a [[component]] in that it is an inert chun
 
 ### Usage
 ```csharp
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using Components;
+using Entia;
+using Entia.Injectables;
+using Entia.Messages;
+using Entia.Queryables;
+using Entia.Systems;
+
+public enum ControllerInputs
+{
+    SwipeLeft,
+    SwipeRight,
+    ButtonX
+}
+
+namespace Components
+{
+    public struct Input : IComponent { public Queue<ControllerInputs> Inputs; }
+    public struct Velocity : IComponent { public float X, Y; }
+}
+
+namespace Messages
+{
+    // This resource holds the delta time.
+    public struct DoSwipe : IMessage
+    {
+        public Entity Entity;
+        public int Direction;
+    }
+    public struct DoJump : IMessage { public Entity Entity; }
+}
+
+namespace Systems
+{
+    // The 'IReact<T>' interface execute immediatly when a message of type 
+    // 'T' is emitted. It is a shorthand for using 'Reaction<T>'.
+    public struct InputInitializer : IReact<OnAdd<Components.Input>>
+    {
+        public Components<Components.Input>.Write Inputs;
+
+        // 'OnAdd<T>' is one of Entia's messages that are emitted everytime
+        // a component of type 'T' is added to an entity. 
+        // See the 'Entia.Messages' namespace for more Entia messages.
+        public void React(in OnAdd<Input> message)
+        {
+            ref var input = ref Inputs.Get(message.Entity);
+            // The queue has to be initialized, otherwise it is 'null'.
+            input.Inputs = new Queue<ControllerInputs>();
+        }
+    }
+
+    public struct InputReactionInitializer : IPreInitialize, IPostDispose
+    {
+        // An injectable that allows to register and unregister callbacks that 
+        // will be called immediately when a message of type 'T' is emitted.
+        // In most cases, using the 'IReact<T>' system interface will be
+        // much more convenient since it registers and unregisters its
+        // callback automatically.
+        public Reaction<OnAdd<Components.Input>> OnAdd;
+
+        public Components<Components.Input>.Write Inputs;
+
+        // Register the 'React' callback.
+        public void PreInitialize() => OnAdd.Add(React);
+        // Unregister the 'React' callback.
+        public void PostDispose() => OnAdd.Remove(React);
+
+        // 'OnAdd<T>' is one of Entia's messages that are emitted everytime
+        // a component of type 'T' is added to an entity. 
+        // See the 'Entia.Messages' namespace for more Entia messages.
+        public void React(in OnAdd<Input> message)
+        {
+            ref var input = ref Inputs.Get(message.Entity);
+            // The queue has to be initialized, otherwise it is 'null'.
+            input.Inputs = new Queue<ControllerInputs>();
+        }
+    }
+
+    public struct InputCommander : IRun
+    {
+        // These are injectables that allow to emit messages of type 'T'.
+        public Emitter<Messages.DoSwipe> DoSwipe;
+        public Emitter<Messages.DoJump> DoJump;
+
+        public Group<Entity, Read<Components.Input>> Group;
+
+        public void Run()
+        {
+            foreach (ref readonly var item in Group)
+            {
+                var entity = item.Value1;
+                ref readonly var input = ref item.Value2.Value;
+
+                while (input.Inputs.TryDequeue(out var current))
+                {
+                    switch (current)
+                    {
+                        case ControllerInputs.SwipeLeft:
+                            DoSwipe.Emit(new Messages.DoSwipe
+                            {
+                                Entity = entity,
+                                Direction = -1
+                            });
+                            break;
+                        case ControllerInputs.SwipeRight:
+                            DoSwipe.Emit(new Messages.DoSwipe
+                            {
+                                Entity = entity,
+                                Direction = 1
+                            });
+                            break;
+                        case ControllerInputs.ButtonX:
+                            DoJump.Emit(new Messages.DoJump { Entity = entity });
+                            break;
+                    }
+                }
+            }
+        }
+    }
+
+    public struct Jumper : IRun
+    {
+        // These are injectables that queues emitted messages of their type 'T'.
+        public Receiver<Messages.DoSwipe> DoSwipe;
+        public Receiver<Messages.DoJump> DoJump;
+
+        public Components<Components.Velocity> Velocities;
+
+        public void Run()
+        {
+            while (DoJump.TryPop(out var message))
+            {
+                ref var velocity = ref Velocities.GetOrDummy(
+                    message.Entity,
+                    out var success);
+                if (success) velocity.Y += 100f;
+            }
+
+            while (DoSwipe.TryPop(out var message))
+            {
+                ref var velocity = ref Velocities.GetOrDummy(
+                    message.Entity,
+                    out var success);
+                if (success) velocity.X += 100f * message.Direction;
+            }
+        }
+    }
+}
 ```
 
 ### Related
