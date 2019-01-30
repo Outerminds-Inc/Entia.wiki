@@ -14,3 +14,67 @@ A world is a collection of modules and as such, it is the main point of extensib
 - Queriers
 - Resources
 - Schedulers
+
+### Usage
+```csharp
+using Entia;
+using Entia.Modules;
+using Entia.Systems;
+
+namespace Components
+{
+    public struct Happiness : IComponent { public int Value; }
+    public struct IsEcstatic : IComponent { }
+}
+
+namespace Messages
+{
+    public struct OnBecameHappy : IMessage { public Entity Entity; }
+}
+
+namespace Resources
+{
+    public struct Score : IResource { public int Value; }
+}
+
+namespace Systems
+{
+    public struct Everything : IRun
+    {
+        // The world can be injected in a system since it is an injectable.
+        public World World;
+
+        public void Run()
+        {
+            // The world gives access to all modules and all operations.
+            // In some case, it allows to modify its state in unsafe ways to support
+            // more specific performance scenarios.
+            // Of course, with great power comes great responsibility.
+            // Thus, it is highly recommended to use the other injectables
+            // to prevent unwanted side-effects and to allow thread-safety analysis.
+
+            // Entity operations will be very similar to the 'AllEntities' injectable.
+            var entity = World.Entities().Create();
+
+            // Component operations will be very similar to the 'AllComponents' injectable.
+            World.Components().Set(entity, new Components.Happiness { Value = 100 });
+
+            ref var happiness = ref World.Components().Get<Components.Happiness>(entity);
+            happiness.Value++;
+
+            if (World.Components().Has<Components.IsEcstatic>(entity))
+                World.Entities().Destroy(entity);
+
+            // Messages operations will be very similar to the 'Emitter<T>, Receiver<T>, Reaction<T>' injectables.
+            World.Messages().Emit(new Messages.OnBecameHappy { Entity = entity });
+
+            // Resource operations will be very similar to the 'Resource<T>' injectable.
+            ref var score = ref World.Resources().Get<Resources.Score>();
+            score.Value++;
+
+            // Most of the other modules implement parts of the Entia framework
+            // but that are not very useful in the context of a system.
+        }
+    }
+}
+```
