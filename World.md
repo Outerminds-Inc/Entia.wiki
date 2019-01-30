@@ -91,3 +91,4 @@ namespace Systems
 - [[Component]]
 - [[Message]]
 - [[Resource]]
+- [[Injectable]]
