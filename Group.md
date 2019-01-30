@@ -40,8 +40,10 @@ namespace Systems
         public struct Query : IQueryable
         {
             // A queryable can only contain other queryables as fields.
-            // Therefore, the component has to be wrapped in a compatible queryable such as 'Read<T>' or 'Write<T>'.
-            // These wrappers are used to give direct access to the component stores and are used in thread-safety analysis.
+            // Therefore, the component has to be wrapped in a compatible 
+            // queryable such as 'Read<T>' or 'Write<T>'.
+            // These wrappers are used to give direct access to the component 
+            // stores and are used in thread-safety analysis.
             public Read<Components.Input> Input;
             public Read<Components.Motion> Motion;
             public Write<Components.Velocity> Velocity;
@@ -81,11 +83,13 @@ namespace Systems
                 Move(ref velocity, input, motion, time.Delta);
             }
 
-            // For critical systems, there is a more performant, but less convenient and less safe way to iterate.
+            // For critical systems, there is a more performant, but less 
+            // convenient and less safe way to iterate.
             for (var i = 0; i < Group.Segments.Length; i++)
             {
                 ref readonly var segment = ref Group.Segments[i];
-                // 'Segment.Store<T>()' returns the component array where the components are stored so they can be modified directly.
+                // 'Segment.Store<T>()' returns the component array where 
+                // the components are stored so they can be modified directly.
                 var inputs = segment.Store<Components.Input>();
                 var motions = segment.Store<Components.Motion>();
                 var velocities = segment.Store<Components.Velocity>();
@@ -95,7 +99,8 @@ namespace Systems
             }
 
             // Additionally groups offer a convenient way to iterate in parallel.
-            // 'Group.Split()' splits the group in the specified amount of splits of equal size.
+            // 'Group.Split()' splits the group in the specified amount of splits 
+            // of equal size.
             var delta = time.Delta;
             Parallel.ForEach(Group.Split(10), split =>
             {
@@ -111,7 +116,11 @@ namespace Systems
             });
         }
 
-        static void Move(ref Components.Velocity velocity, in Components.Input input, in Components.Motion motion, float delta)
+        static void Move(
+            ref Components.Velocity velocity,
+            in Components.Input input,
+            in Components.Motion motion,
+            float delta)
         {
             velocity.X += input.Horizontal * motion.MoveSpeed * delta;
             velocity.Y += input.Vertical * motion.MoveSpeed * delta;
