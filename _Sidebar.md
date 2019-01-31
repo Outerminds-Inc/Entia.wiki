@@ -14,4 +14,5 @@
 - [[System]]
 - [[World]]
 ---
-### [Thread Safety](ThreadSafety)
+### [[Thread Safety]]
+---
