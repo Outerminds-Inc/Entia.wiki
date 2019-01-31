@@ -42,7 +42,7 @@ namespace Systems
     public struct Everything : IRun
     {
         // The world can be injected in a system since it is an injectable.
-        public World World;
+        public readonly World World;
 
         public void Run()
         {
