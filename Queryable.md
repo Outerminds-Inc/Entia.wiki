@@ -120,6 +120,32 @@ namespace Systems
 It is possible to define how a queryable should be constructed by specifying an implementation of an `IQuerier` and linking it using the generic version of the `IQueryable` interface (`IQueryable<T>`).
 
 ```csharp
+using Entia;
+using Entia.Modules.Component;
+using Entia.Modules.Query;
+using Entia.Queriers;
+using Entia.Queryables;
+
+namespace Queryables
+{
+    // The 'IQueryable<T>' serves to link the 'IQueryable' with its 'IQuerier' implementation in a AOT-friendly way.
+    public readonly struct Parent<T> : IQueryable<Queriers.Parent<T>> where T : struct, IQueryable
+    {
+        public readonly T Value;
+        public Parent(in T value) { Value = value; }
+    }
+}
+
+namespace Queriers
+{
+    public sealed class Parent<T> : Querier<T> where T : struct, IQueryable
+    {
+        public override bool TryQuery(Segment segment, World world, out Query<T> query)
+        {
+            throw new System.NotImplementedException();
+        }
+    }
+}
 ```
 
 ### Related
