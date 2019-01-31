@@ -1,5 +1,4 @@
 ### [Introduction](Home)
----
 ### Concepts
 - [[Component]]
 - [[Controller]]
@@ -13,6 +12,4 @@
 - [[Resource]]
 - [[System]]
 - [[World]]
----
 ### [[Thread Safety]]
----
