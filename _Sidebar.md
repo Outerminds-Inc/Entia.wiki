@@ -1,6 +1,4 @@
 - **[Introduction](Home)**
-- **[[Extensibility]]**
-- **[[Thread Safety]]**
 - **Concepts**
   - [[Component]]
   - [[Controller]]
