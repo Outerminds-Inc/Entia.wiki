@@ -121,6 +121,7 @@ It is possible to define how a queryable should be constructed by specifying an 
 
 ```csharp
 using Entia;
+using Entia.Modules;
 using Entia.Modules.Component;
 using Entia.Modules.Query;
 using Entia.Queriers;
@@ -128,21 +129,45 @@ using Entia.Queryables;
 
 namespace Queryables
 {
-    // The 'IQueryable<T>' serves to link the 'IQueryable' with its 'IQuerier' implementation in a AOT-friendly way.
-    public readonly struct Parent<T> : IQueryable<Queriers.Parent<T>> where T : struct, IQueryable
+    // The 'IQueryable<T>' serves to link the 'IQueryable' with its 'Querier<T>' implementation in a AOT-friendly way.
+    // This queryable acts as a shorthand for the 'Write<T>' queryable.
+    public readonly struct Get<T> : IQueryable<Queriers.Get<T>> where T : struct, IComponent
     {
-        public readonly T Value;
-        public Parent(in T value) { Value = value; }
+        public ref T Value => ref _store[_index];
+
+        // Non-queryable fields can be stored because we specify a querier implementation.
+        readonly T[] _store;
+        readonly int _index;
+
+        public Get(T[] store, int index)
+        {
+            _store = store;
+            _index = index;
+        }
     }
 }
 
 namespace Queriers
 {
-    public sealed class Parent<T> : Querier<T> where T : struct, IQueryable
+    public sealed class Get<T> : Querier<Queryables.Get<T>> where T : struct, IComponent
     {
-        public override bool TryQuery(Segment segment, World world, out Query<T> query)
+        public override bool TryQuery(Segment segment, World world, out Query<Queryables.Get<T>> query)
         {
-            throw new System.NotImplementedException();
+            // Retrieve cached metadata associated with the component type 'T'.
+            ref readonly var metadata = ref ComponentUtility.Concrete<T>.Data;
+
+            // Checks if the segment will contain entities that have components of type 'T'.
+            if (segment.Mask.Has(metadata.Index))
+            {
+                // The 'Query<T>' must be able to build the queryable using the index in the segment.
+                query = new Query<Queryables.Get<T>>(
+                    index => new Queryables.Get<T>(segment.Store<T>(), index),
+                    metadata);
+                return true;
+            }
+
+            query = default;
+            return false;
         }
     }
 }
