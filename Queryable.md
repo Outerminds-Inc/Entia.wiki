@@ -118,7 +118,7 @@ namespace Systems
     }
 }
 ```
-### Extension
+### Extensibility
 It is possible to define how a queryable should be constructed by specifying a default implementation of an `Querier<T>` and linking it using the generic interface `IQueryable<T>`.
 
 ```csharp
