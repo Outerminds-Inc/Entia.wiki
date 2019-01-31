@@ -6,8 +6,8 @@ A queryable is a set of filters that allow to select a subset of [entities](Enti
 - implement the `IQueryable` empty interface
 - have only fields that store another `IQueryable` type (such as `Write<T>`, or `Read<T>`)
 
-**A queryable should:**
-- contain only `public` instance non-readonly fields (no methods, constructors, properties, events, etc.)
+** A queryable should:**
+- be a `readonly struct`
 
 ### Usage
 ```csharp
@@ -43,17 +43,17 @@ namespace Systems
         // Interface filters can only appear in query attributes, not in the 'T'
         // parameter of the 'Group<T>' nor as a field of a 'IQueryable' struct.
         [All(typeof(Components.IFrozen))]
-        public struct Query : IQueryable
+        public readonly struct Query : IQueryable
         {
             // Since 'Entity' is a queryable, it can be included as a field of
             // a 'IQuerayble'.
             // It does not add any filtering to the query but will 
             // give access to the 'Entity' associated with the result of the query.
-            public Entity Entity;
+            public readonly Entity Entity;
             // 'Read<T>' with its counterpart 'Write<T>' are very common queryables.
             // It adds a filter that includes only entities that have a
             // 'Temperature' component.
-            public Read<Components.Temperature> Temperature;
+            public readonly Read<Components.Temperature> Temperature;
         }
 
         public Group<Query> Group;
@@ -115,6 +115,11 @@ namespace Systems
         }
     }
 }
+```
+### Extension
+It is possible to define how a queryable should be constructed by specifying an implementation of an `IQuerier` and linking it using the generic version of the `IQueryable` interface (`IQueryable<T>`).
+
+```csharp
 ```
 
 ### Related
