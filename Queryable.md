@@ -132,11 +132,13 @@ namespace Queryables
     // The 'IQueryable<T>' serves to link the 'IQueryable' with its 'Querier<T>' 
     // implementation in a AOT-friendly way.
     // This queryable acts as a shorthand for the 'Write<T>' queryable.
-    public readonly struct Get<T> : IQueryable<Queriers.Get<T>> where T : struct, IComponent
+    public readonly struct Get<T> : IQueryable<Queriers.Get<T>>
+        where T : struct, IComponent
     {
         public ref T Value => ref _store[_index];
 
-        // Non-queryable fields can be stored because we specify a querier implementation.
+        // Non-queryable fields can be stored because we specify a querier 
+        // implementation.
         readonly T[] _store;
         readonly int _index;
 
@@ -150,7 +152,8 @@ namespace Queryables
 
 namespace Queriers
 {
-    public sealed class Get<T> : Querier<Queryables.Get<T>> where T : struct, IComponent
+    public sealed class Get<T> : Querier<Queryables.Get<T>>
+        where T : struct, IComponent
     {
         public override bool TryQuery(
             Segment segment,
