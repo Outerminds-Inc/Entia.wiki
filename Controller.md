@@ -45,6 +45,8 @@ public static class Game
             // Execution phases can be ordered as desired but the order below
             // highly recommended.
             // Any additional execution phase can be inserted among these.
+            // Alternatively 'controller.Run(in game.Quit)' can be used as a 
+            // shorthand if the execution routine doesn't need to be modified.
 
             // Executes all 'IInitialize' systems.
             controller.Run<Initialize>();
