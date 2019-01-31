@@ -50,7 +50,7 @@ namespace Systems
             // Therefore, the component has to be wrapped in a compatible 
             // queryable such as 'Read<T>' or 'Write<T>'.
             // These wrappers are used to give direct access to the component 
-            // stores and are used in thread-safety analysis.
+            // stores and are used in thread safety analysis.
             public readonly Read<Components.Input> Input;
             public readonly Read<Components.Motion> Motion;
             public readonly Write<Components.Velocity> Velocity;

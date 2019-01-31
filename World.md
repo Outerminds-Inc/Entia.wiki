@@ -60,7 +60,7 @@ namespace Systems
             // more specific performance scenarios.
             // Of course, with great power comes great responsibility.
             // Thus, it is highly recommended to use the other injectables
-            // to prevent unwanted side-effects and to allow thread-safety analysis.
+            // to prevent unwanted side-effects and to allow thread safety analysis.
 
             // Entity operations will be very similar to the 'AllEntities' 
             // injectable.
