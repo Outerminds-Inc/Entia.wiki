@@ -36,7 +36,8 @@ namespace Systems
         // There are many implemented injectables. These are some of them.
         // See the 'Entia.Injectables' namespace to discover all of them.
         public readonly Components<Components.Health> Healths;
-        // Notice that more specific injectables may be nested inside a more general one.
+        // Notice that more specific injectables may be nested inside a more 
+        // general one.
         public readonly Components<Components.Invincibility>.Read Invincibilities;
         public readonly Receiver<Messages.DoDamage> DoDamage;
         public readonly Emitter<Messages.OnDeath> OnDeath;
