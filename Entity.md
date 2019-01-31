@@ -24,9 +24,9 @@ namespace Systems
     public struct CreatorDestructor : IRun
     {
         // Entity can be included in a query but does not add a filter.
-        public struct Query : IQueryable
+        public readonly struct Query : IQueryable
         {
-            public Entity Entity;
+            public readonly Entity Entity;
         }
 
         // An injectable that gives access to all entity operations.
