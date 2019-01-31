@@ -31,6 +31,7 @@ namespace Resources
 
 namespace Systems
 {
+    // A system that is not registered to any execution system interface.
     public struct Kill : ISystem
     {
         // There are many implemented injectables. These are some of them.
