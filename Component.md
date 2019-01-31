@@ -77,16 +77,16 @@ namespace Systems
 
         // This injectable gives access to all operations related to 
         // 'Components.Position'.
-        public Components<Components.Position> Positions;
+        public readonly Components<Components.Position> Positions;
         // This injectable gives access only to read operations related to 
         // 'Components.Velocity'.
-        public Components<Components.Velocity>.Read Velocities;
+        public readonly Components<Components.Velocity>.Read Velocities;
         // This injectable gives access to all component operations.
-        public AllComponents Components;
+        public readonly AllComponents Components;
 
         // This group will contain entities that have both a 
         // 'Components.Position' and a 'Components.Velocity'.
-        public Group<Query> Group;
+        public readonly Group<Query> Group;
 
         public void Run()
         {
