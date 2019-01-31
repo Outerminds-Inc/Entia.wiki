@@ -64,15 +64,15 @@ namespace Systems
         // This attribute will filter out all entities that have 
         // the 'IsFrozen' component.
         [None(typeof(Components.IsFrozen))]
-        public struct Query : IQueryable
+        public readonly struct Query : IQueryable
         {
-            public Entity Entity;
+            public readonly Entity Entity;
             // This queryable indicates the intention to write to 
             // 'Components.Position'.
-            public Write<Components.Position> Position;
+            public readonly Write<Components.Position> Position;
             // This queryable indicates the intention to read from 
             // 'Components.Velocity'.
-            public Read<Components.Velocity> Velocity;
+            public readonly Read<Components.Velocity> Velocity;
         }
 
         // This injectable gives access to all operations related to 
