@@ -45,8 +45,9 @@ namespace Messages
 
 namespace Systems
 {
-    // The 'IRun' interface is one of the system interfaces. It executes 
-    // during the 'Phases.Run' phase.
+    // The 'IRun' interface is one of the system interfaces that
+    // inherit from the 'ISystem' interface.
+    // It executes during the 'Phases.Run' phase.
     public struct Death : IRun
     {
         // Queries all entities that have a 'Health' component.

@@ -17,6 +17,94 @@ A phase describes an execution 'time' that is executed as a block. This means th
 ___
 
 ### Usage
+```csharp
+using System;
+using Entia;
+using Entia.Core;
+using Entia.Modules;
+using Entia.Modules.Control;
+using Entia.Modules.Schedule;
+using Entia.Nodes;
+using Entia.Phases;
+using Entia.Systems;
+using static Entia.Nodes.Node;
+
+namespace Phases
+{
+    // This phase is meant to execute before the 'Run' phase.
+    // 'IResolve' is a phase interface that signals that the world should be 
+    // resolved after executing the phase.
+    public struct PreRun : IPhase, IResolve { }
+}
+
+namespace Systems
+{
+    // This interface will allow to define systems that will be called during the
+    // 'PreRun' phase.
+    // A default 'IScheduler' implementation must be linked using the 'T'
+    // in the 'ISchedulable<T>' interface.
+    public interface IPreRun : Entia.Schedulers.ISchedulable<Schedulers.PreRun>
+    {
+        void PreRun();
+    }
+}
+
+namespace Schedulers
+{
+    // 'Scheduler<T>' is an 'IScheduler' that automatically casts
+    public sealed class PreRun : Entia.Schedulers.Scheduler<Systems.IPreRun>
+    {
+        public override Phase[] Schedule(
+            Systems.IPreRun instance,
+            Controller controller,
+            World world)
+        {
+            // Extract the function pointer from the instance.
+            var preRun = new Action(instance.PreRun);
+            // Here is where the phase is linked with the system interface.
+            var phase = Phase.From<Phases.PreRun>(preRun);
+            // A scheduler may register a system interface to multiple phases.
+            return new Phase[] { phase };
+        }
+    }
+}
+
+namespace Resources
+{
+    public struct Game : IResource { public bool Quit; }
+}
+
+public static class Game
+{
+    public static readonly Node Node = Sequence();
+
+    public static void Run()
+    {
+        var world = new World();
+        var controllers = world.Controllers();
+        var resources = world.Resources();
+
+        if (controllers.Control(Node).TryValue(out var controller))
+        {
+            ref var game = ref resources.Get<Resources.Game>();
+
+            // This is the typical execution routine.
+            controller.Run<Initialize>();
+            controller.Run<React.Initialize>();
+
+            while (!game.Quit)
+            {
+                // The custom phase is inserted here.
+                controller.Run<Phases.PreRun>();
+                controller.Run<Run>();
+            }
+
+            controller.Run<React.Dispose>();
+            controller.Run<Dispose>();
+        }
+    }
+}
+```
 ___
 
 ### Related
