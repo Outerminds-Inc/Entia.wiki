@@ -129,7 +129,8 @@ using Entia.Queryables;
 
 namespace Queryables
 {
-    // The 'IQueryable<T>' serves to link the 'IQueryable' with its 'Querier<T>' implementation in a AOT-friendly way.
+    // The 'IQueryable<T>' serves to link the 'IQueryable' with its 'Querier<T>' 
+    // implementation in a AOT-friendly way.
     // This queryable acts as a shorthand for the 'Write<T>' queryable.
     public readonly struct Get<T> : IQueryable<Queriers.Get<T>> where T : struct, IComponent
     {
@@ -151,15 +152,20 @@ namespace Queriers
 {
     public sealed class Get<T> : Querier<Queryables.Get<T>> where T : struct, IComponent
     {
-        public override bool TryQuery(Segment segment, World world, out Query<Queryables.Get<T>> query)
+        public override bool TryQuery(
+            Segment segment,
+            World world,
+            out Query<Queryables.Get<T>> query)
         {
             // Retrieve cached metadata associated with the component type 'T'.
             ref readonly var metadata = ref ComponentUtility.Concrete<T>.Data;
 
-            // Checks if the segment will contain entities that have components of type 'T'.
+            // Checks if the segment will contain entities that have components 
+            // of type 'T'.
             if (segment.Mask.Has(metadata.Index))
             {
-                // The 'Query<T>' must be able to build the queryable using the index in the segment.
+                // The 'Query<T>' must be able to build the queryable using the 
+                // index in the segment.
                 query = new Query<Queryables.Get<T>>(
                     index => new Queryables.Get<T>(segment.Store<T>(), index),
                     metadata);
