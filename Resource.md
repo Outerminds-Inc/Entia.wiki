@@ -13,7 +13,7 @@ A resource is conceptually the same as a [[component]] (an inert chunk of data) 
 
 **A resource should:**
 - contain only `public` instance non-readonly fields (no methods, constructors, properties, events, etc.)
-- **not** have fields that stores an _Entia_ type (such as a [[component]], a [[system]], a [[message]], a [[queryable]], an [[injectable]], etc.) except for an [[entity]].
+- **not** have fields that stores an _Entia_ type (such as a [[component]], a [[system]], a [[message]], a [[queryable]], an [[injectable]], etc.) except for an [[entity]]
 ___
 
 ### Usage

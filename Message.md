@@ -18,7 +18,7 @@ A message is conceptually similar to a [[component]] in that it is an inert chun
 
 **A message should:**
 - contain only `public` instance non-readonly fields (no methods, constructors, properties, events, etc.)
-- **not** have fields that stores an _Entia_ type (such as a [[component]], a [[system]], a [[message]], a [[queryable]], an [[injectable]], etc.) except for an [[entity]].
+- **not** have fields that stores an _Entia_ type (such as a [[component]], a [[system]], a [[message]], a [[queryable]], an [[injectable]], etc.) except for an [[entity]]
 ___
 
 ### Usage
