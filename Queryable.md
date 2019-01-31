@@ -1,3 +1,10 @@
+### Content
+- [Description](#description)
+- [Usage](#usage)
+- [Extensibility](#extensibility)
+- [Related](#related)
+___
+
 ### Description
 A queryable is a set of filters that allow to select a subset of [entities](Entity) from the [[world]]. They are mainly used as the `T` parameter in a `Group<T>` since it is the [groups](Group) that give access to the results of a query. They are also used for thread-safety analysis.
 
@@ -8,6 +15,7 @@ A queryable is a set of filters that allow to select a subset of [entities](Enti
 
 ** A queryable should:**
 - be a `readonly struct`
+___
 
 ### Usage
 ```csharp
@@ -118,6 +126,8 @@ namespace Systems
     }
 }
 ```
+___
+
 ### Extensibility
 It is possible to define how a queryable should be constructed by specifying a default implementation of an `Querier<T>` and linking it using the generic interface `IQueryable<T>`.
 
@@ -183,6 +193,7 @@ namespace Queriers
     }
 }
 ```
+___
 
 ### Related
 - [[Entity]]
