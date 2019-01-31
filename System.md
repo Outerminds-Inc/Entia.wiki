@@ -46,10 +46,10 @@ namespace Systems
     public struct Death : IRun
     {
         // Queries all entities that have a 'Health' component.
-        public struct Query : IQueryable
+        public readonly struct Query : IQueryable
         {
-            public Entity Entity;
-            public Write<Components.Health> Health;
+            public readonly Entity Entity;
+            public readonly Write<Components.Health> Health;
         }
 
         // Require a couple injectables.
