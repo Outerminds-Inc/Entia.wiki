@@ -1,7 +1,6 @@
 ### Content
 - [Description](#description)
 - [Usage](#usage)
-- [Extensibility](#extensibility)
 - [Related](#related)
 ___
 
@@ -67,8 +66,6 @@ public static class Game
 ```
 ___
 
-### Extensibility
-___
 
 ### Related
 - [[System]]
