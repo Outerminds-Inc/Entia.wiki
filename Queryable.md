@@ -56,8 +56,8 @@ namespace Systems
             public readonly Read<Components.Temperature> Temperature;
         }
 
-        public Group<Query> Group;
-        public AllComponents AllComponents;
+        public readonly Group<Query> Group;
+        public readonly AllComponents AllComponents;
 
         public void Run()
         {
@@ -89,9 +89,9 @@ namespace Systems
         // The 'None' query attribute excludes entities that have at least 1
         // component that implements the 'IFrozen' interface.
         [All(typeof(Components.Temperature)), None(typeof(Components.IFrozen))]
-        public Group<Read<Components.Motion>, Write<Components.Position>> Group;
+        public readonly Group<Read<Components.Motion>, Write<Components.Position>> Group;
 
-        public Resource<Resources.Time>.Read Time;
+        public readonly Resource<Resources.Time>.Read Time;
 
         public void Run()
         {
