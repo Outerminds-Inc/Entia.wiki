@@ -53,7 +53,7 @@ namespace Systems
     // 'T' is emitted. It is a shorthand for using 'Reaction<T>'.
     public struct InputInitializer : IReact<OnAdd<Components.Input>>
     {
-        public Components<Components.Input>.Write Inputs;
+        public readonly Components<Components.Input>.Write Inputs;
 
         // 'OnAdd<T>' is one of Entia's messages that are emitted everytime
         // a component of type 'T' is added to an entity. 
@@ -75,9 +75,9 @@ namespace Systems
         // In most cases, using the 'IReact<T>' system interface will be
         // much more convenient since it registers and unregisters its
         // callback automatically.
-        public Reaction<OnAdd<Components.Input>> OnAdd;
+        public readonly Reaction<OnAdd<Components.Input>> OnAdd;
 
-        public Components<Components.Input>.Write Inputs;
+        public readonly Components<Components.Input>.Write Inputs;
 
         // Register the 'React' callback.
         public void PreInitialize() => OnAdd.Add(React);
@@ -98,10 +98,10 @@ namespace Systems
     public struct InputCommander : IRun
     {
         // These are injectables that allow to emit messages of type 'T'.
-        public Emitter<Messages.DoSwipe> DoSwipe;
-        public Emitter<Messages.DoJump> DoJump;
+        public readonly Emitter<Messages.DoSwipe> DoSwipe;
+        public readonly Emitter<Messages.DoJump> DoJump;
 
-        public Group<Entity, Read<Components.Input>> Group;
+        public readonly Group<Entity, Read<Components.Input>> Group;
 
         public void Run()
         {
@@ -140,10 +140,10 @@ namespace Systems
     public struct Jumper : IRun
     {
         // These are injectables that queues emitted messages of their type 'T'.
-        public Receiver<Messages.DoSwipe> DoSwipe;
-        public Receiver<Messages.DoJump> DoJump;
+        public readonly Receiver<Messages.DoSwipe> DoSwipe;
+        public readonly Receiver<Messages.DoJump> DoJump;
 
-        public Components<Components.Velocity> Velocities;
+        public readonly Components<Components.Velocity> Velocities;
 
         public void Run()
         {
