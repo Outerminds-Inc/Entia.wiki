@@ -31,7 +31,6 @@ public static class Game
     public static void Run()
     {
         var world = new World();
-        // Retrieve the 'Controllers' module.
         var controllers = world.Controllers();
         var resources = world.Resources();
 
