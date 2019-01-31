@@ -1,3 +1,9 @@
+### Content
+- [Description](#description)
+- [Usage](#usage)
+- [Related](#related)
+---
+
 ### Description
 A component is a block of data that groups a set of properties that belong together such that they can be associated with an [[entity]]. They are meant to be simple, predictable, serializable and inert, and as such, they should never hold any logic (meaning no methods, properties, contructors, events, etc.). If you need helper logic to create the component or to process it, use utility or extension functions that are defined externally to the component.
 
@@ -8,6 +14,7 @@ A component is a block of data that groups a set of properties that belong toget
 **A component should:**
 - contain only `public` instance non-readonly fields (no methods, constructors, properties, events, etc.)
 - **not** have fields that stores an _Entia_ type (such as a [[component]], a [[system]], a [[message]], a [[queryable]], an [[injectable]], etc.) except for an [[entity]].
+---
 
 ### Usage
 ```csharp
@@ -113,6 +120,7 @@ namespace Systems
     }
 }
 ```
+---
 
 ### Related
 - [[Entity]]
