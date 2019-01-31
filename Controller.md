@@ -35,8 +35,8 @@ public static class Game
         var resources = world.Resources();
 
         // 'Control' returns a 'Result<T>' so the success case has to be extracted.
-        // When a controller is contructed with a 'Parallel' node, thread safety 
-        // analysis will run and may detect data races causing the construction to fail.
+        // When a controller is contructed with a 'Parallel' node, thread safety analysis 
+        // will run and may detect data races causing the construction to fail.
 
         // If it fails, we do nothing in this case.
         var result = controllers.Control(Node);
