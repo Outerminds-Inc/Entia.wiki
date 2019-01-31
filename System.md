@@ -26,11 +26,7 @@ using Entia.Systems;
 
 namespace Components
 {
-    public struct Health : IComponent
-    {
-        public float Current;
-        public float Maximum;
-    }
+    public struct Health : IComponent { public float Current, Maximum; }
 }
 
 namespace Messages
