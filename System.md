@@ -1,3 +1,9 @@
+### Content
+- [Description](#description)
+- [Usage](#usage)
+- [Related](#related)
+___
+
 ### Description
 A system a piece of logic of a game. It can be thought as an [[entity]] processor since a typical system will [query](Queryable) a subset of [entities](Entity) and process their [components](Component) in some way. To accomplish this, a system can claim parts of the [[world]] as [injectables](Injectable) by declaring `public` fields of an `IInjectable` type. All types under the namespace `Entia.Injectables` are such [injectables](Injectable).
 
@@ -15,6 +21,7 @@ A system may also be reactive if it implements at least one of the system interf
 - have its `public` instance [[injectable]] fields be `readonly`.
 - **not** refer to another system (to share logic between systems, use utility functions)
 - **not** have fields that store another _Entia_ type (such as a [[component]], a [[system]], a [[message]], a [[queryable]], etc.) except for an [[entity]] or [[injectable]].
+___
 
 ### Usage
 ```csharp
@@ -122,6 +129,7 @@ namespace Systems
     }
 }
 ```
+___
 
 ### Related
 - [[Entity]]
