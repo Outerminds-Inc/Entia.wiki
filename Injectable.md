@@ -1,5 +1,13 @@
+### Content
+- [Description](#description)
+- [Usage](#usage)
+- [Extensibility](#extensibility)
+- [Related](#related)
+___
+
 ### Description
 An injectable is an encapsulation of a subset of the [[world]] operations that can guarantee a certain usage of those operations. They are automatically injected in a [[system]]'s `public` fields and are used for thread-safety analysis. Using the most specific injectables in [systems](System), allows thread-safety analysis to be most useful to prevent data races.
+___
 
 ### Usage
 ```csharp
@@ -50,6 +58,7 @@ namespace Systems
     }
 }
 ```
+___
 
 ### Extensibility
 It is possible to define how an injectable should be constructed by specifying a default implementation of an `Injector<T>` and linking it using the generic interface `IInjectable<T>`.
@@ -86,6 +95,7 @@ namespace Injectors
     }
 }
 ```
+___
 
 ### Related
 - [[Entity]]
