@@ -37,30 +37,30 @@ namespace Systems
         // These attribute will filter out entities that don't have 
         // the 'IsActive' component or that have the 'IsDisabled' component.
         [All(typeof(Components.IsActive)), None(typeof(Components.IsDisabled))]
-        public struct Query : IQueryable
+        public readonly struct Query : IQueryable
         {
             // A queryable can only contain other queryables as fields.
             // Therefore, the component has to be wrapped in a compatible 
             // queryable such as 'Read<T>' or 'Write<T>'.
             // These wrappers are used to give direct access to the component 
             // stores and are used in thread-safety analysis.
-            public Read<Components.Input> Input;
-            public Read<Components.Motion> Motion;
-            public Write<Components.Velocity> Velocity;
+            public readonly Read<Components.Input> Input;
+            public readonly Read<Components.Motion> Motion;
+            public readonly Write<Components.Velocity> Velocity;
         }
 
         // This group will contain the entities that satify the 'Query'.
-        public Group<Query> Group;
+        public readonly Group<Query> Group;
 
         // The query attributes can also be specified on the 'Group<T>' field.
         [All(typeof(Components.IsActive)), None(typeof(Components.IsDisabled))]
         // The query can be inlined using queryable combinators.
-        public Group<All<
+        public readonly Group<All<
             Read<Components.Input>,
             Read<Components.Motion>,
             Write<Components.Velocity>>> InlineGroup;
 
-        public Resource<Resources.Time>.Read Time;
+        public readonly Resource<Resources.Time>.Read Time;
 
         public void Run()
         {
