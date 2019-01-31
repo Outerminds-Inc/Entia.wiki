@@ -51,7 +51,7 @@ namespace Systems
 }
 ```
 
-### Extension
+### Extensibility
 It is possible to define how an injectable should be constructed by specifying a default implementation of an `Injector<T>` and linking it using the generic interface `IInjectable<T>`.
 ```csharp
 using System.Reflection;
