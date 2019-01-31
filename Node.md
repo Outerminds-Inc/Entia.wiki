@@ -34,7 +34,8 @@ public static class Game
         );
 
     // 'Parallel()' describes a sequential execution of its children.
-    // It uses 'System.Threading.Tasks.Parallel' by default, but this behaviour like the behaviour associated with any node can be overridden.
+    // It uses 'System.Threading.Tasks.Parallel' by default, but this behaviour 
+    // like the behaviour associated with any node can be overridden.
     public static readonly Node ParallelNode =
         Parallel(
             System<Systems.A>(),
@@ -42,7 +43,9 @@ public static class Game
             System<Systems.C>()
         );
 
-    // 'Automatic()' uses the results of the thread safety analysis to decide which of its children should be run sequentially and which should be run in parallel.
+    // 'Automatic()' uses the results of the thread safety analysis to decide 
+    // which of its children should be run sequentially and which should be 
+    // run in parallel.
     public static readonly Node AutomaticNode =
         Automatic(
             System<Systems.A>(),
@@ -51,7 +54,8 @@ public static class Game
         );
 
     // Nodes can be nested in other nodes.
-    // '.Profile()' will emit an 'Entia.Messages.OnProfile' message for every node in the hierarchy when it is executed.
+    // 'Profile()' will emit an 'Entia.Messages.OnProfile' message for every 
+    // node in the hierarchy when it is executed.
     // This allows to display the execution time of every node.
     public static readonly Node NestedNode =
         Sequence(
