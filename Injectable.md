@@ -1,5 +1,5 @@
 ### Description
-An injectable is an encapsulation of a subset of all the [[world]] operations that can guarantee a certain usage of those operations. They are automatically injected in a [[system]]'s `public` fields and are used for thread-safety analysis. Using the most specific injectables in [systems](System), allows thread-safety analysis to be most useful.
+An injectable is an encapsulation of a subset of the [[world]] operations that can guarantee a certain usage of those operations. They are automatically injected in a [[system]]'s `public` fields and are used for thread-safety analysis. Using the most specific injectables in [systems](System), allows thread-safety analysis to be most useful.
 
 ### Usage
 ```csharp
