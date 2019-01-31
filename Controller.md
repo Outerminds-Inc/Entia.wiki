@@ -14,6 +14,7 @@ using Entia;
 using Entia.Core;
 using Entia.Modules;
 using Entia.Nodes;
+using Entia.Phases;
 using Entia.Systems;
 using static Entia.Nodes.Node;
 
@@ -42,10 +43,25 @@ public static class Game
             // This resource will allow the application to close.
             ref var game = ref resources.Get<Resources.Game>();
 
-            // A typical execution routine.
-            controller.Initialize();
-            while (!game.Quit) controller.Run();
-            controller.Dispose();
+            // Execution phases can be ordered as desired but the order below
+            // highly recommended.
+            // Any additional execution phase can be inserted among these.
+
+            // Executes all 'IInitialize' systems.
+            controller.Run<Initialize>();
+            // Registers all 'IReact<T>' systems to their 'Reaction<T>'.
+            controller.Run<React.Initialize>();
+
+            while (!game.Quit)
+            {
+                // Executes all 'IRun' systems.
+                controller.Run<Run>();
+            }
+
+            // Unregisters all 'IReact<T>' systems from their 'Reaction<T>'.
+            controller.Run<React.Dispose>();
+            // Executes all 'IDispose' systems.
+            controller.Run<Dispose>();
         }
     }
 }
@@ -53,3 +69,8 @@ public static class Game
 ___
 
 ### Related
+- [[System]]
+- [[Resource]]
+- [[World]]
+- [[Node]]
+- [[Phase]]
