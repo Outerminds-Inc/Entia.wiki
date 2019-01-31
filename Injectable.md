@@ -51,7 +51,47 @@ namespace Systems
 ```
 
 ### Extension
+It is possible to define how an injectable should be constructed by specifying a default implementation of an `Injector<T>` and linking it using the generic interface `IInjectable<T>`.
 ```csharp
+using System.Reflection;
+using Entia;
+using Entia.Core;
+using Entia.Injectables;
+using Entia.Injectors;
+using Entia.Modules;
+
+namespace Injectables
+{
+    // An injectable that gives only access to destroy operations.
+    public readonly struct Destroyer : IInjectable<Injectors.Destroyer>
+    {
+        readonly Entities _entities;
+
+        public Destroyer(Entities entities) { _entities = entities; }
+
+        public bool Destroy(Entity entity) => _entities.Destroy(entity);
+        public bool DestroyAll() => _entities.Clear();
+    }
+}
+
+namespace Injectors
+{
+    public sealed class Destroyer : Injector<Injectables.Destroyer>
+    {
+        public override Result<Injectables.Destroyer> Inject(
+            MemberInfo member,
+            World world) =>
+            new Injectables.Destroyer(world.Entities());
+    }
+}
 ```
 
 ### Related
+- [[Entity]]
+- [[Component]]
+- [[System]]
+- [[World]]
+- [[Message]]
+- [[Resource]]
+- [[Group]]
+- [[Queryable]]
