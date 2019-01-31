@@ -89,7 +89,9 @@ namespace Systems
         // The 'None' query attribute excludes entities that have at least 1
         // component that implements the 'IFrozen' interface.
         [All(typeof(Components.Temperature)), None(typeof(Components.IFrozen))]
-        public readonly Group<Read<Components.Motion>, Write<Components.Position>> Group;
+        public readonly Group<
+            Read<Components.Motion>, 
+            Write<Components.Position>> Group;
 
         public readonly Resource<Resources.Time>.Read Time;
 
