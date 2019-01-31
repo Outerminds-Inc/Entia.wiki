@@ -53,9 +53,9 @@ namespace Systems
         }
 
         // Require a couple injectables.
-        public AllEntities Entities;
-        public Emitter<Messages.OnDeath> OnDeath;
-        public Group<Query> Group;
+        public readonly AllEntities Entities;
+        public readonly Emitter<Messages.OnDeath> OnDeath;
+        public readonly Group<Query> Group;
 
         public void Run()
         {
@@ -86,9 +86,9 @@ namespace Systems
         IReact<Messages.OnBirth>, IReact<Messages.OnDeath>
     {
         // An injectable that gives write access to 'Health' components.
-        public Components<Components.Health>.Write Healths;
+        public readonly Components<Components.Health>.Write Healths;
         // An injectable that queues all 'DoKill' messages.
-        public Receiver<Messages.DoKill> DoKill;
+        public readonly Receiver<Messages.DoKill> DoKill;
 
         // A system state must be private.
         // This set will keep track of the entities have been born.
