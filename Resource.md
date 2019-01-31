@@ -32,7 +32,7 @@ namespace Systems
     public struct UpdateDeltaTime : IInitialize, IRun
     {
         // An injectable that gives access to the resource.
-        public Resource<Resources.Time> Time;
+        public readonly Resource<Resources.Time> Time;
 
         Stopwatch _watch;
         TimeSpan _previous;
