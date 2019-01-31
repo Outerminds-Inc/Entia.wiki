@@ -30,11 +30,11 @@ namespace Systems
         }
 
         // An injectable that gives access to all entity operations.
-        public AllEntities Entities;
+        public readonly AllEntities Entities;
 
         // These groups will contain all live entities.
-        public Group<Entity> Group1; // Entity can be included directly in a group.
-        public Group<Query> Group2;
+        public readonly Group<Entity> Group1; // Entity can be included directly in a group.
+        public readonly Group<Query> Group2;
 
         public void Run()
         {
