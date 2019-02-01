@@ -45,7 +45,6 @@ namespace Components
 
 namespace Messages
 {
-    // This resource holds the delta time.
     public struct DoSwipe : IMessage
     {
         public Entity Entity;
