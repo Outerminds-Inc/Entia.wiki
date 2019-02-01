@@ -11,7 +11,7 @@ A phase describes an execution 'time' that is executed as a block. This means th
 - be a `struct`
 - implement the `IPhase` empty interface
 
-**A component should:**
+**A phase should:**
 - contain only `public` instance non-readonly fields (no methods, constructors, properties, events, etc.)
 - **not** have fields that stores an _Entia_ type (such as a [[component]], a [[system]], a [[message]], a [[queryable]], an [[injectable]], etc.)
 ___
