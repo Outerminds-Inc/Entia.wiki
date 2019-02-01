@@ -13,7 +13,7 @@ A queryable is a set of filters that allow to select a subset of [entities](Enti
 - implement the `IQueryable` empty interface
 - have only fields that store another `IQueryable` type (such as `Write<T>`, or `Read<T>`)
 
-** A queryable should:**
+**A queryable should:**
 - be a `readonly struct`
 ___
 
