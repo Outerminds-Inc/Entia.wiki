@@ -51,7 +51,8 @@ namespace Systems
 
 namespace Schedulers
 {
-    // 'Scheduler<T>' is an 'IScheduler' that automatically casts
+    // 'Scheduler<T>' is an 'IScheduler' that automatically casts the 
+    // instance to the provided type 'T'
     public sealed class PreRun : Entia.Schedulers.Scheduler<Systems.IPreRun>
     {
         public override Phase[] Schedule(
