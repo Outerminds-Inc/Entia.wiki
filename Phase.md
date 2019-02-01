@@ -59,10 +59,8 @@ namespace Schedulers
             Controller controller,
             World world)
         {
-            // Extract the function pointer from the instance.
-            var preRun = new Action(instance.PreRun);
             // Here is where the phase is linked with the system interface.
-            var phase = Phase.From<Phases.PreRun>(preRun);
+            var phase = Phase.From<Phases.PreRun>(instance.PreRun);
             // A scheduler may register a system interface to multiple phases.
             return new Phase[] { phase };
         }
