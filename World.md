@@ -78,15 +78,18 @@ namespace Systems
             // but that are not very useful in the context of a system.
 
             var entity = entities.Create();
-            components.Set(entity, new Components.Happiness { Value = 100 });
-
-            ref var happiness = ref components.Get<Components.Happiness>(entity);
-            happiness.Value++;
 
             if (components.Has<Components.IsEcstatic>(entity))
                 entities.Destroy(entity);
-
-            messages.Emit(new Messages.OnBecameHappy { Entity = entity });
+            // Set returns true when the component was just added.
+            else if (components.Set(entity, new Components.Happiness { Value = 100 }))
+                messages.Emit(new Messages.OnBecameHappy { Entity = entity });
+            else
+            {
+                ref var happiness = ref components.Get<Components.Happiness>(entity);
+                happiness.Value++;
+                messages.Emit(new Messages.OnBecameHappy { Entity = entity });
+            }
 
             ref var score = ref resources.Get<Resources.Score>();
             score.Value++;
