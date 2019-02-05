@@ -24,10 +24,31 @@ namespace Resources
     public struct Game : IResource { public bool Quit; }
 }
 
+namespace Systems
+{
+    public struct Motion : IRun
+    {
+        public void Run() { /* TODO */ }
+    }
+
+    public struct Input : IRun
+    {
+        public void Run() { /* TODO */ }
+    }
+
+    public struct Health : IRun
+    {
+        public void Run() { /* TODO */ }
+    }
+}
+
 public static class Game
 {
-    // This should contain actual systems to be useful.
-    public static readonly Node Node = Sequence();
+    public static readonly Node Node = Sequence(
+        System<Systems.Motion>(),
+        System<Systems.Input>(),
+        System<Systems.Health>()
+    );
 
     public static void Run()
     {
