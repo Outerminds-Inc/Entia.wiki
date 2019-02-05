@@ -135,7 +135,10 @@ namespace Systems
                             });
                             break;
                         case ControllerInputs.ButtonX:
-                            DoJumpEmitter.Emit(new Messages.DoJump { Entity = entity });
+                            DoJumpEmitter.Emit(new Messages.DoJump 
+                            { 
+                                Entity = entity 
+                            });
                             break;
                     }
                 }
