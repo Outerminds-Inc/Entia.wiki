@@ -74,21 +74,21 @@ namespace Systems
 
     // Alternatively to the 'IReact<T> system interface, 'Reaction<T>' can
     // be used to manually register and unregister callbacks.
-    public struct InputReactionInitializer : IPreInitialize, IPostDispose
+    public struct InputReactionInitializer : IInitialize, IDispose
     {
         // An injectable that allows to register and unregister callbacks that 
         // will be called immediately when a message of type 'T' is emitted.
         // In most cases, using the 'IReact<T>' system interface will be
         // much more convenient since it registers and unregisters its
         // callback automatically.
-        public readonly Reaction<OnAdd<Components.Input>> OnAdd;
+        public readonly Reaction<OnAdd<Components.Input>> OnAddReaction;
 
         public readonly Components<Components.Input>.Write Inputs;
 
         // Register the 'React' callback.
-        public void PreInitialize() => OnAdd.Add(React);
+        public void Initialize() => OnAddReaction.Add(React);
         // Unregister the 'React' callback.
-        public void PostDispose() => OnAdd.Remove(React);
+        public void Dispose() => OnAddReaction.Remove(React);
 
         // 'OnAdd<T>' is one of Entia's messages that are emitted everytime
         // a component of type 'T' is added to an entity. 
@@ -104,8 +104,8 @@ namespace Systems
     public struct InputCommander : IRun
     {
         // These are injectables that allow to emit messages of type 'T'.
-        public readonly Emitter<Messages.DoSwipe> DoSwipe;
-        public readonly Emitter<Messages.DoJump> DoJump;
+        public readonly Emitter<Messages.DoSwipe> DoSwipeEmitter;
+        public readonly Emitter<Messages.DoJump> DoJumpEmitter;
 
         public readonly Group<Entity, Read<Components.Input>> Group;
 
@@ -121,21 +121,21 @@ namespace Systems
                     switch (current)
                     {
                         case ControllerInputs.SwipeLeft:
-                            DoSwipe.Emit(new Messages.DoSwipe
+                            DoSwipeEmitter.Emit(new Messages.DoSwipe
                             {
                                 Entity = entity,
                                 Direction = -1
                             });
                             break;
                         case ControllerInputs.SwipeRight:
-                            DoSwipe.Emit(new Messages.DoSwipe
+                            DoSwipeEmitter.Emit(new Messages.DoSwipe
                             {
                                 Entity = entity,
                                 Direction = 1
                             });
                             break;
                         case ControllerInputs.ButtonX:
-                            DoJump.Emit(new Messages.DoJump { Entity = entity });
+                            DoJumpEmitter.Emit(new Messages.DoJump { Entity = entity });
                             break;
                     }
                 }
@@ -146,14 +146,14 @@ namespace Systems
     public struct Jumper : IRun
     {
         // These are injectables that queues emitted messages of their type 'T'.
-        public readonly Receiver<Messages.DoSwipe> DoSwipe;
-        public readonly Receiver<Messages.DoJump> DoJump;
+        public readonly Receiver<Messages.DoSwipe> DoSwipeReceiver;
+        public readonly Receiver<Messages.DoJump> DoJumpReceiver;
 
         public readonly Components<Components.Velocity> Velocities;
 
         public void Run()
         {
-            while (DoJump.TryPop(out var message))
+            while (DoJumpReceiver.TryPop(out var message))
             {
                 ref var velocity = ref Velocities.GetOrDummy(
                     message.Entity,
@@ -161,7 +161,7 @@ namespace Systems
                 if (success) velocity.Y += 100f;
             }
 
-            while (DoSwipe.TryPop(out var message))
+            while (DoSwipeReceiver.TryPop(out var message))
             {
                 ref var velocity = ref Velocities.GetOrDummy(
                     message.Entity,
