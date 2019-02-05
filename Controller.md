@@ -10,6 +10,7 @@ ___
 
 ### Usage
 ```csharp
+using System;
 using Entia;
 using Entia.Core;
 using Entia.Modules;
@@ -38,7 +39,6 @@ public static class Game
         // When a controller is contructed with a 'Parallel' node, thread safety 
         // analysis will run and may detect data races causing the construction 
         // to fail, reporting error messages in the failure.
-        // Here, if it fails, we do nothing with the error messages.
         var result = controllers.Control(Node);
         if (Result.TryValue(result, out var controller))
         {
@@ -67,6 +67,9 @@ public static class Game
             // Executes all 'IDispose' systems.
             controller.Run<Dispose>();
         }
+        // If the result has error messages, log them to the console.
+        else if (Result.TryMessages(result, out var messages))
+            foreach (var message in messages) Console.WriteLine(message);
     }
 }
 ```
