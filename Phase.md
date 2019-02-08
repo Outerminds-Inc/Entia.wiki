@@ -59,9 +59,7 @@ namespace Schedulers
         // Declare which phase types the schedule will schedule.
         public override Type[] Phases => new[] { typeof(Phases.PreRun) };
 
-        public override Phase[] Schedule(
-            Systems.IPreRun instance,
-            Controller controller)
+        public override Phase[] Schedule(Systems.IPreRun instance, Controller controller)
         {
             // Here is where the phase is linked with the system interface.
             var phase = Phase.From<Phases.PreRun>(instance.PreRun);
