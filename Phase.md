@@ -57,15 +57,16 @@ namespace Schedulers
     public sealed class PreRun : Entia.Schedulers.Scheduler<Systems.IPreRun>
     {
         // Declare which phase types the schedule will schedule.
-        public override IEnumerable<Type> Phases => new[] { typeof(Phases.PreRun) };
+        public override Type[] Phases => new[] { typeof(Phases.PreRun) };
 
-        public override IEnumerable<Phase> Schedule(
+        public override Phase[] Schedule(
             Systems.IPreRun instance,
             Controller controller)
         {
             // Here is where the phase is linked with the system interface.
+            var phase = Phase.From<Phases.PreRun>(instance.PreRun);
             // A scheduler may register a system interface to multiple phases.
-            yield return Phase.From<Phases.PreRun>(instance.PreRun);
+            return new[] { phase };
         }
     }
 }
