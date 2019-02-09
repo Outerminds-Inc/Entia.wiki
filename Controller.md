@@ -19,29 +19,6 @@ using Entia.Phases;
 using Entia.Systems;
 using static Entia.Nodes.Node;
 
-namespace Resources
-{
-    public struct Game : IResource { public bool Quit; }
-}
-
-namespace Systems
-{
-    public struct Motion : IRun
-    {
-        public void Run() { /* TODO */ }
-    }
-
-    public struct Input : IRun
-    {
-        public void Run() { /* TODO */ }
-    }
-
-    public struct Health : IRun
-    {
-        public void Run() { /* TODO */ }
-    }
-}
-
 public static class Game
 {
     public static readonly Node Node = Sequence(
@@ -91,6 +68,29 @@ public static class Game
         // If the result has error messages, log them to the console.
         else if (Result.TryMessages(result, out var messages))
             foreach (var message in messages) Console.WriteLine(message);
+    }
+}
+
+namespace Resources
+{
+    public struct Game : IResource { public bool Quit; }
+}
+
+namespace Systems
+{
+    public struct Motion : IRun
+    {
+        public void Run() { /* TODO */ }
+    }
+
+    public struct Input : IRun
+    {
+        public void Run() { /* TODO */ }
+    }
+
+    public struct Health : IRun
+    {
+        public void Run() { /* TODO */ }
     }
 }
 ```
