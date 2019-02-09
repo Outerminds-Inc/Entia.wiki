@@ -27,13 +27,14 @@ using Entia.Modules.Control;
 using Entia.Modules.Schedule;
 using Entia.Nodes;
 using Entia.Phases;
+using Entia.Schedulables;
 using Entia.Systems;
 using static Entia.Nodes.Node;
 
 namespace Phases
 {
     // This phase is meant to execute before the 'Run' phase.
-    // 'IResolve' is a phase interface that signals that the world should be 
+    // 'IResolve' is a phase interface that signals that the world should be
     // resolved after executing the phase.
     public struct PreRun : IPhase, IResolve { }
 }
@@ -44,7 +45,7 @@ namespace Systems
     // 'PreRun' phase.
     // A default 'IScheduler' implementation must be linked using the 'T'
     // in the 'ISchedulable<T>' interface.
-    public interface IPreRun : Entia.Schedulers.ISchedulable<Schedulers.PreRun>
+    public interface IPreRun : ISchedulable<Schedulers.PreRun>
     {
         void PreRun();
     }
@@ -52,7 +53,7 @@ namespace Systems
 
 namespace Schedulers
 {
-    // 'Scheduler<T>' is an 'IScheduler' that automatically casts the 
+    // 'Scheduler<T>' is an 'IScheduler' that automatically casts the
     // instance to the provided type 'T'
     public sealed class PreRun : Entia.Schedulers.Scheduler<Systems.IPreRun>
     {
