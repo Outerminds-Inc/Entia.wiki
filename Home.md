@@ -30,7 +30,7 @@ ___
 
 # Content
 - [Installation](#installation)
-- [Getting Started](#getting-started)
+- [Tutorial](#tutorial)
 - [The Basics](#the-basics)
 - [More Concepts](#more-concepts)
 - [Recurrent Usage Patterns](#recurrent-patterns)
@@ -43,7 +43,7 @@ ___
 - Optionally install the Visual Studio extension _Entia.Analyze.vsix_ to get _Entia_ specific code analysis.
 ___
 
-# Getting Started
+# Tutorial
 - Here is a snippet of code to get you up and running:
 ```csharp
 using Entia;
