@@ -40,7 +40,8 @@ namespace Systems
         public readonly AllEntities Entities;
 
         // These groups will contain all live entities.
-        public readonly Group<Entity> Group1; // Entity can be included directly in a group.
+        // Entity can be included directly in a group.
+        public readonly Group<Entity> Group1;
         public readonly Group<Query> Group2;
 
         public void Run()
