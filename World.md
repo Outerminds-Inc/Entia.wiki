@@ -12,6 +12,7 @@ ___
 ### Modules
 - Analyzers
 - Builders
+- Cloners
 - Components
 - Controllers
 - Dependers
